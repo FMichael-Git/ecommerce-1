@@ -1,5 +1,4 @@
 module.exports = {
-  mongoURI:
-    "mongodb+srv://ajay:ajay@cluster0-fhjlv.mongodb.net/ecommerce-shop?retryWrites=true&w=majority",
+  mongoURI: "mongodb://127.0.0.1:27017/ecommerce-mongo", // Updated link [cite: 10, 15]
   secretOrKey: "secret_key",
 };
