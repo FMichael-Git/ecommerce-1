@@ -1,8 +1,8 @@
 # DevOps Deployment of a legacy E-Commerce Store.
 
-I choose a legacy application that was created in mid 2019 for this DevOps project. Reason being that I want to task my ability of navigating and managing compatibility that could arise at anytime. And it is the responsibility of DevOps engineer to figure it out on time. First step is to deploy locally to test the application, and this is what I will be doing in the stage of project. Come with me...
+I chose a legacy application that was created in mid 2019 for this DevOps project. Reason being that I want to task my ability of navigating and managing compatibility issues that will arise on dependencies versions. It is the responsibility of DevOps engineer to figure it out on time. First step is to deploy locally to test the application, and this is what this prediployment stage is all about. Deployment on cloud, AWS or Azure comes later... Come with me...
 
-# This repository contains a full-stack MERN application (MongoDB, Express, React, Node.js). 
+# The repository contains a full-stack MERN application (MongoDB, Express, React, Node.js). 
 
 ## System Architecture
 
@@ -20,7 +20,7 @@ The application is architected as a decoupled 3-tier system:
 
 This project utilizes `node-sass ^4.14.1`, which has a strict binding to **Node.js 14**. Using higher versions will cause binary compilation errors.
 
-I tried using NVM to install node and npm but this does not work on my local system. I used chocolatey since I also have that installed on my local machine.
+I tried using NVM to install node and npm but this does not work on my local system. I thereby used chocolatey since I also have that installed on my local machine.
 
 ```bash
 choco install nodejs --version="12.22.12"
@@ -44,25 +44,8 @@ Required for orchestrating the stateful MongoDB service to ensure a clean local 
 
 ### Step 1: Orchestrate the Data Tier
 
-Created docker-compose.yml at the backend
+Created docker-compose.yml at the backend and deployed a docker container for MongoDB database.
 
-Deployed a docker container for MongoDG database using below image.
-
-
-```version: '3.8'
-services:
-  mongodb:
-    image: mongo:latest
-    container_name: ecommerce-mongo
-    ports:
-      - "27017:27017"
-    volumes:
-      - mongo-data:/data/db
-
-volumes:
-  mongo-data:
-
-```
 
 Start the database:
 
@@ -76,13 +59,7 @@ docker-compose up -d
 
 ### Step 2: Backend Environment Configuration
 
-The backend is designed to follow **Twelve-Factor App** principles. Decouple your config by creating a `backend/.env` file.
-
-```bash
-cd backend
-npm install
-
-```
+The backend is designed to follow **Twelve-Factor App** principles. I decouple the config by creating a `backend/.env` file.
 
 **`I created .env` with below Content:**
 
@@ -93,10 +70,18 @@ SECRET_KEY=
 NODE_ENV=development
 
 ```
+```bash
+cd backend
+npm install
+npm run start
+
+Connected to db
+```
+This only came after repointing connections to mongo docker container on the keys_dev.js, db.js, app.js, and mongoose. The fronend also did not come up until redux was reconfigured. Since there is no one to send developers code issues to. I had to do software engineer and devops jobs at the same time.
 
 ### Step 3: Started Frontend Provisioning
 
-The project includes a custom script to automate the installation of the frontend dependencies from the backend root.
+The project include a custom script to automate the installation of the frontend dependencies from the backend root. After codes manipulation and tunning.... it came up...
 
 ```bash
 npm run client-install
